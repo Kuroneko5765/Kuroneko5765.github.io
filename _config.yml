@@ -45,6 +45,8 @@ relative_link: false
 future: true
 syntax_highlighter: highlight.js
 highlight:
+  exclude_languages:
+    - mermaid
   line_number: true
   auto_detect: false
   tab_replace: ''
@@ -96,7 +98,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: landscape
+theme: butterfly
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
@@ -105,6 +107,31 @@ deploy:
   repo: https://github.com/Kuroneko5765/Kuroneko5765.github.io.git
   branch: main
 
+# Mermaid is rendered by Butterfly; disable the legacy filter to preserve code fences.
 mermaid:
-  enable: true
+  enable: false
   version: "10.9.1"
+
+# APlayer assets and playback priority are managed by scripts/music.js.
+aplayer:
+  meting: true
+  asset_inject: false
+
+# 网易云音乐卡片。详细说明见 docs/music.md。
+music:
+  enable: true
+  # Meting 兼容接口，须支持跨域请求。可替换为自己的服务。
+  api: https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r
+  timeout: 12000
+  global:
+    enable: true
+    title: 高雅音乐
+    # 填入网易云歌单/歌曲 ID 或完整分享链接；留空显示待添加状态。
+    id: 'https://music.163.com/playlist?id=8005494425&uct2=U2FsdGVkX18BvwPfWOsscJVIH/qSiLEnoeUN0qGlTf8='
+    type: playlist # playlist / song / album
+    autoplay: true
+    volume: 0.5
+    loop: all # all / one / none
+    order: random # list / random
+    list_folded: true
+    list_max_height: 240px
