@@ -25,21 +25,16 @@
 .music-card .aplayer .aplayer-lrc p { color: inherit; }
 .music-card--article { margin: 24px 0; }
 #music-dock {
-  position: sticky;
-  top: 12px;
-  z-index: 89;
   width: calc(100% - 30px);
   max-width: 1170px;
   margin: 20px auto 0;
 }
 #music-dock[hidden] { display: none; }
-#page-header.nav-fixed.nav-visible ~ #music-dock,
-#page-header.nav-fixed.fixed ~ #music-dock { top: 72px; }
 .music-card__message { padding: 12px 0 4px; font-size: 14px; }
 .music-card__retry { margin-left: 12px; border: 0; border-radius: 6px; background: var(--music-accent); color: #fff; padding: 4px 12px; cursor: pointer; }
 .music-card__retry:focus-visible { outline: 2px solid var(--music-accent); outline-offset: 3px; }
 @media (max-width: 600px) {
-  #music-dock { top: 8px; width: calc(100% - 20px); margin-top: 12px; }
+  #music-dock { width: calc(100% - 20px); margin-top: 12px; }
   .music-card { padding: 10px 12px; }
   .music-card__heading { gap: 6px 10px; }
   .music-card__status { flex-basis: 100%; margin-left: 0; }
